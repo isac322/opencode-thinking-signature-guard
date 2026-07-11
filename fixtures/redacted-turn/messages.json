@@ -1,0 +1,116 @@
+[
+  {
+    "info": {
+      "id": "msg_user_0",
+      "role": "user"
+    },
+    "parts": [
+      {
+        "type": "text",
+        "text": "Find where the retry logic lives and summarize it."
+      }
+    ]
+  },
+  {
+    "info": {
+      "id": "msg_asst_healthy",
+      "role": "assistant"
+    },
+    "parts": [
+      {
+        "type": "reasoning",
+        "text": "I should search the codebase for the retry handler.",
+        "metadata": {
+          "anthropic": {
+            "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        }
+      },
+      {
+        "type": "text",
+        "text": "Let me search for it."
+      },
+      {
+        "type": "tool",
+        "tool": "grep",
+        "state": {
+          "status": "completed",
+          "input": {
+            "pattern": "retry"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "info": {
+      "id": "msg_asst_poisoned",
+      "role": "assistant"
+    },
+    "parts": [
+      {
+        "type": "reasoning",
+        "text": "",
+        "metadata": {
+          "anthropic": {
+            "redactedData": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        }
+      },
+      {
+        "type": "reasoning",
+        "text": "",
+        "metadata": {
+          "anthropic": {
+            "redactedData": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+          }
+        }
+      },
+      {
+        "type": "reasoning",
+        "text": "checking two files",
+        "metadata": {
+          "anthropic": {
+            "signature": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+          }
+        }
+      },
+      {
+        "type": "text",
+        "text": "Now reading the two candidate files."
+      },
+      {
+        "type": "tool",
+        "tool": "read",
+        "state": {
+          "status": "completed",
+          "input": {
+            "path": "a.ts"
+          }
+        }
+      },
+      {
+        "type": "tool",
+        "tool": "read",
+        "state": {
+          "status": "completed",
+          "input": {
+            "path": "b.ts"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "info": {
+      "id": "msg_user_1",
+      "role": "user"
+    },
+    "parts": [
+      {
+        "type": "text",
+        "text": "Great, now continue with the fix."
+      }
+    ]
+  }
+]
