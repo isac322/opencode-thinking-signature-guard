@@ -137,10 +137,9 @@ jobs:
               --generate-notes
           fi
 
-      - name: Publish to npm (with provenance)
+      - name: Publish to npm (trusted publishing via OIDC)
         if: steps.version.outputs.changed == 'true'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           PACKAGE_NAME: ${{ steps.version.outputs.package_name }}
           VERSION: ${{ steps.version.outputs.current_version }}
         shell: bash
@@ -152,4 +151,4 @@ jobs:
             exit 0
           fi
 
-          npm publish --ignore-scripts --access public --provenance
+          npm publish --ignore-scripts --access public
