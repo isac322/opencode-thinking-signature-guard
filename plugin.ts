@@ -134,15 +134,24 @@ function lastRealUserIndex(messages: ChatMessage[]): number {
   return -1;
 }
 
-// Remove every reasoning part from a message. If that would leave the
-// assistant turn with no content at all, keep a single-space text part so
-// Anthropic does not reject an empty assistant message.
+// OpenCode keeps its own reference to each message's parts array after the
+// hook returns, so parts must be removed by in-place splice; `message.parts =
+// filtered` would not reach the outbound request. A single-space text part is
+// kept if a turn would otherwise be emptied, since Anthropic rejects an empty
+// assistant message.
 function stripReasoningFromMessage(message: ChatMessage): number {
-  const before = message.parts.length;
-  message.parts = message.parts.filter((part) => !isReasoningPart(part));
-  const removed = before - message.parts.length;
-  if (removed > 0 && message.parts.length === 0) {
-    message.parts.push({ type: "text", text: " " });
+  const parts = message.parts;
+  if (!Array.isArray(parts)) return 0;
+  let removed = 0;
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const part = parts[i];
+    if (part && isReasoningPart(part)) {
+      parts.splice(i, 1);
+      removed += 1;
+    }
+  }
+  if (removed > 0 && parts.length === 0) {
+    parts.push({ type: "text", text: " " });
   }
   return removed;
 }
@@ -203,11 +212,12 @@ const pluginRuntime = async (_input: unknown, pluginOptions?: unknown) => {
         const messages = output.messages as ChatMessage[];
         if (!Array.isArray(messages) || messages.length === 0) return;
 
-        const cloned = structuredClone(messages);
-        const result = stripStaleThinking(cloned, options);
+        // Dry-run computes on a throwaway clone so nothing is mutated; the real
+        // path mutates `messages` in place (see stripReasoningFromMessage).
+        const target = options.dryRun ? (structuredClone(messages) as ChatMessage[]) : messages;
+        const result = stripStaleThinking(target, options);
         if (!result.changed) return;
 
-        if (!options.dryRun) output.messages = cloned as typeof output.messages;
         if (options.log) writeLog(result, messages.length);
         if (options.verbose) {
           console.warn(
